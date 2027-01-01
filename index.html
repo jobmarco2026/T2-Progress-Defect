@@ -27,7 +27,7 @@
       position: relative;
       overflow: hidden;
     }
-    /* Cat head watermark in the center background */
+    /* Very soft background cat watermark */
     .watermark-cat {
       position: absolute;
       top: 54%;
@@ -35,7 +35,7 @@
       transform: translate(-50%, -50%);
       width: 340px;
       max-width: 82%;
-      opacity: 0.14;
+      opacity: 0.05;
       pointer-events: none;
       z-index: 0;
     }
@@ -55,7 +55,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 0 4px;
     }
     .brand-group {
@@ -77,7 +77,7 @@
     }
     .title-block h1 {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 15px;
       color: #111827;
       line-height: 1.2;
     }
@@ -93,11 +93,6 @@
       gap: 6px;
       flex-shrink: 0;
     }
-    .solid-cat {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-    }
     .date-pill {
       background: #6d28d9;
       color: #ffffff;
@@ -109,6 +104,79 @@
       line-height: 1.2;
       text-align: center;
     }
+    /* Cute Chibi Marco mascot */
+    .marco-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      flex-shrink: 0;
+    }
+    .marco-svg {
+      width: 56px;
+      height: 64px;
+      animation: marcoBounce 2s ease-in-out infinite;
+      transform-origin: bottom center;
+      overflow: visible;
+    }
+    .marco-tail {
+      transform-origin: 65px 86px;
+      animation: tailWag 1.4s ease-in-out infinite;
+    }
+    .marco-arm-r {
+      transform-origin: 68px 69px;
+      animation: waveHand 1.1s ease-in-out infinite;
+    }
+    .marco-ear-l {
+      transform-origin: 32px 32px;
+      animation: earTwitch 3.5s ease-in-out infinite;
+    }
+    .marco-ear-r {
+      transform-origin: 68px 32px;
+      animation: earTwitchR 3.5s ease-in-out infinite;
+    }
+    .marco-sparkle {
+      animation: sparklePop 1.6s ease-in-out infinite;
+      transform-origin: 86px 40px;
+    }
+    .marco-name {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #6d28d9;
+      background: #f3e8ff;
+      border: 1.2px solid #d8b4fe;
+      padding: 0 6px;
+      border-radius: 999px;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+    }
+    @keyframes marcoBounce {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-3px) scaleY(1.02); }
+    }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes earTwitch {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(-8deg); }
+      96% { transform: rotate(4deg); }
+    }
+    @keyframes earTwitchR {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(8deg); }
+      96% { transform: rotate(-4deg); }
+    }
+    @keyframes sparklePop {
+      0%, 100% { opacity: 0.3; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
     .rule-bar {
       margin: 8px 4px 6px;
       background: #fef9c3;
@@ -142,7 +210,7 @@
       overflow-x: hidden;
       border-radius: 6px;
       border: 1.2px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.86);
     }
     table {
       width: 100%;
@@ -157,7 +225,6 @@
       word-wrap: break-word;
       overflow-wrap: break-word;
     }
-    /* Optimized column widths for iPhone 17 Pro Max: wider status columns so "Completed" stays on 1 line */
     col.col-floor { width: 9%; }
     col.col-n     { width: 7%; }
     col.col-c1-d  { width: 14%; }
@@ -219,27 +286,11 @@
       font-size: 9.5px;
       letter-spacing: 0;
     }
-    .completed {
-      background: #10b981;
-      color: #ffffff;
-    }
-    .progress {
-      background: #2563eb;
-      color: #ffffff;
-    }
-    .pending {
-      background: #fce7f3;
-      color: #be185d;
-      border: 1px solid #f9a8d4;
-    }
-    .defect {
-      background: #ef4444;
-      color: #ffffff;
-    }
-    .na {
-      background: #9ca3af;
-      color: #ffffff;
-    }
+    .completed { background: #10b981; color: #ffffff; }
+    .progress  { background: #2563eb; color: #ffffff; }
+    .pending   { background: #fce7f3; color: #be185d; border: 1px solid #f9a8d4; }
+    .defect    { background: #ef4444; color: #ffffff; }
+    .na        { background: #9ca3af; color: #ffffff; }
     .note-text {
       display: block;
       font-size: 7px;
@@ -273,17 +324,17 @@
     }
     .btn:hover { background: #5b21b6; }
 
-    /* Desktop / iPad wider screens */
     @media (min-width: 700px) {
       body { padding: 16px; }
       .page-wrap { padding: 20px 20px 24px; border-radius: 16px; }
-      .watermark-cat { width: 520px; }
+      .watermark-cat { width: 520px; opacity: 0.05; }
       .internal-tag { font-size: 13px; padding: 0; }
       .header-row { padding: 0; }
       .t2-badge { font-size: 28px; padding: 10px 18px; }
       .title-block h1 { font-size: 24px; }
       .title-block p { font-size: 13px; }
-      .solid-cat { width: 68px; height: 68px; }
+      .marco-svg { width: 82px; height: 94px; }
+      .marco-name { font-size: 11px; padding: 1px 10px; }
       .date-pill { font-size: 14px; padding: 10px 16px; }
       .rule-bar { font-size: 14px; padding: 10px 14px; margin: 14px 0 12px; }
       .legend { font-size: 12px; gap: 8px; margin: 0 0 14px; padding: 10px 12px; }
@@ -302,19 +353,20 @@
       body { background: #fff; padding: 0; }
       .page-wrap { box-shadow: none; }
       .toolbar { display: none; }
+      .marco-svg, .marco-tail, .marco-arm-r, .marco-ear-l, .marco-ear-r, .marco-sparkle { animation: none; }
     }
   </style>
 </head>
 <body>
   <div class="page-wrap">
-    <!-- Background Watermark Cat Head -->
+    <!-- Very soft background cat head watermark -->
     <svg class="watermark-cat" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M52 72 L34 22 C33 18 38 15 42 18 L86 50 C97 46 108 44 120 44 C132 44 143 46 154 50 L198 18 C202 15 207 18 206 22 L188 72 C196 86 200 102 200 118 C200 158 164 186 120 186 C76 186 40 158 40 118 C40 102 44 86 52 72 Z" fill="#c4b5fd" stroke="#8b5cf6" stroke-width="6" stroke-linejoin="round"/>
-      <circle cx="88" cy="112" r="9" fill="#6d28d9"/>
-      <circle cx="152" cy="112" r="9" fill="#6d28d9"/>
-      <path d="M113 128 L127 128 L120 137 Z" fill="#ec4899"/>
-      <path d="M104 144 Q112 152 120 142 Q128 152 136 144" stroke="#6d28d9" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <path d="M22 118 L58 122 M20 134 L58 132 M182 122 L218 118 M182 132 L220 134" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M52 72 L34 22 C33 18 38 15 42 18 L86 50 C97 46 108 44 120 44 C132 44 143 46 154 50 L198 18 C202 15 207 18 206 22 L188 72 C196 86 200 102 200 118 C200 158 164 186 120 186 C76 186 40 158 40 118 C40 102 44 86 52 72 Z" fill="#ddd6fe" stroke="#a78bfa" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="88" cy="112" r="8" fill="#a78bfa"/>
+      <circle cx="152" cy="112" r="8" fill="#a78bfa"/>
+      <path d="M113 128 L127 128 L120 137 Z" fill="#f9a8d4"/>
+      <path d="M104 144 Q112 152 120 142 Q128 152 136 144" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M22 118 L58 122 M20 134 L58 132 M182 122 L218 118 M182 132 L220 134" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
     </svg>
 
     <div class="content-layer">
@@ -329,20 +381,80 @@
         </div>
         <div class="right-header">
           <div class="date-pill" id="updatedAt">更新日期<br>同步中...</div>
-          <!-- Solid Cat Head -->
-          <svg class="solid-cat" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
-            <path d="M24 44 L14 14 C13 11 17 9 20 11 L44 29 C49 27 54 26 60 26 C66 26 71 27 76 29 L100 11 C103 9 107 11 106 14 L96 44 C101 52 104 61 104 70 C104 92 84 106 60 106 C36 106 16 92 16 70 C16 61 19 52 24 44 Z" fill="#fed7aa" stroke="#7c2d12" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M25 36 L19 18 L36 30 Z" fill="#fb923c"/>
-            <path d="M95 36 L101 18 L84 30 Z" fill="#fb923c"/>
-            <path d="M60 28 C44 28 38 40 36 52 C44 50 52 50 60 54 C68 50 76 50 84 52 C82 40 76 28 60 28 Z" fill="#fff7ed"/>
-            <circle cx="43" cy="64" r="5" fill="#431407"/>
-            <circle cx="77" cy="64" r="5" fill="#431407"/>
-            <ellipse cx="33" cy="72" rx="6" ry="3.5" fill="#fca5a5" opacity="0.8"/>
-            <ellipse cx="87" cy="72" rx="6" ry="3.5" fill="#fca5a5" opacity="0.8"/>
-            <path d="M56 72 L64 72 L60 77 Z" fill="#f43f5e"/>
-            <path d="M52 82 Q56 86 60 80 Q64 86 68 82" stroke="#431407" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <path d="M8 66 L26 68 M7 75 L26 74 M94 68 L112 66 M94 74 L113 75" stroke="#7c2d12" stroke-width="3" stroke-linecap="round"/>
-          </svg>
+          <!-- Chibi Marco Mascot -->
+          <div class="marco-box">
+            <svg class="marco-svg" viewBox="0 0 104 108" xmlns="http://www.w3.org/2000/svg">
+              <!-- Fluffy wagging tail -->
+              <g class="marco-tail">
+                <path d="M64 84 Q86 82 88 64 Q89 56 83 56 Q78 56 77 64 Q76 74 62 76" fill="#fed7aa" stroke="#5b2c1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M81 59 Q84 56 86 60" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- Cute chubby stubby legs -->
+              <rect x="36" y="88" width="12" height="12" rx="6" fill="#fff7ed" stroke="#5b2c1a" stroke-width="2.5"/>
+              <rect x="52" y="88" width="12" height="12" rx="6" fill="#fff7ed" stroke="#5b2c1a" stroke-width="2.5"/>
+              <ellipse cx="42" cy="99" rx="6.5" ry="3.5" fill="#6d28d9" stroke="#5b2c1a" stroke-width="2"/>
+              <ellipse cx="58" cy="99" rx="6.5" ry="3.5" fill="#6d28d9" stroke="#5b2c1a" stroke-width="2"/>
+
+              <!-- Left stubby arm -->
+              <path d="M32 72 Q22 76 23 84" stroke="#fed7aa" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <path d="M32 72 Q22 76 23 84" stroke="#5b2c1a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+              <!-- Right waving arm -->
+              <g class="marco-arm-r">
+                <path d="M68 70 Q81 62 82 48" stroke="#fed7aa" stroke-width="9" stroke-linecap="round" fill="none"/>
+                <path d="M68 70 Q81 62 82 48" stroke="#5b2c1a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <circle cx="82" cy="48" r="4.8" fill="#fed7aa" stroke="#5b2c1a" stroke-width="2.2"/>
+              </g>
+
+              <!-- Sparkle near waving hand -->
+              <path class="marco-sparkle" d="M89 34 L91 39 L96 41 L91 43 L89 48 L87 43 L82 41 L87 39 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+
+              <!-- Round chibi tummy & mini safety vest -->
+              <ellipse cx="50" cy="78" rx="21" ry="16" fill="#7c3aed" stroke="#5b2c1a" stroke-width="2.6"/>
+              <path d="M40 66 L50 78 L60 66" fill="#fff7ed" stroke="#5b2c1a" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="31" y="79" width="38" height="4.8" rx="2.4" fill="#fde047"/>
+
+              <!-- Cute Big Round Chibi Cat Head -->
+              <g class="marco-ear-l">
+                <path d="M24 38 L16 14 C15 10 20 8 24 11 L40 24 Z" fill="#fed7aa" stroke="#5b2c1a" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M25 32 L20 17 L34 26 Z" fill="#fb923c"/>
+              </g>
+              <g class="marco-ear-r">
+                <path d="M76 38 L84 14 C85 10 80 8 76 11 L60 24 Z" fill="#fed7aa" stroke="#5b2c1a" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M75 32 L80 17 L66 26 Z" fill="#fb923c"/>
+              </g>
+              <!-- Squishy round cheeks -->
+              <ellipse cx="50" cy="48" rx="31" ry="24" fill="#fed7aa" stroke="#5b2c1a" stroke-width="2.8"/>
+              <!-- Soft cream face patch -->
+              <ellipse cx="50" cy="54" rx="23" ry="16" fill="#fff7ed"/>
+
+              <!-- Mini Purple Safety Helmet + yellow lamp -->
+              <path d="M31 30 C31 15 69 15 69 30 Z" fill="#7c3aed" stroke="#5b2c1a" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="27" y="28" width="46" height="5" rx="2.5" fill="#6d28d9" stroke="#5b2c1a" stroke-width="2"/>
+              <circle cx="50" cy="21" r="3.8" fill="#fde047" stroke="#5b2c1a" stroke-width="1.6"/>
+
+              <!-- Big shiny cute eyes -->
+              <circle cx="37" cy="49" r="5.2" fill="#3b1d12"/>
+              <circle cx="63" cy="49" r="5.2" fill="#3b1d12"/>
+              <circle cx="39" cy="47" r="2" fill="#ffffff"/>
+              <circle cx="65" cy="47" r="2" fill="#ffffff"/>
+              <circle cx="35.5" cy="51.2" r="1" fill="#ffffff"/>
+              <circle cx="61.5" cy="51.2" r="1" fill="#ffffff"/>
+
+              <!-- Rosy blush cheeks -->
+              <ellipse cx="26" cy="55" rx="5.2" ry="3" fill="#fda4af" opacity="0.85"/>
+              <ellipse cx="74" cy="55" rx="5.2" ry="3" fill="#fda4af" opacity="0.85"/>
+
+              <!-- Tiny pink nose & happy smile -->
+              <path d="M47 54 L53 54 L50 58 Z" fill="#f43f5e"/>
+              <path d="M43 60 Q46.5 65 50 59.5 Q53.5 65 57 60" stroke="#5b2c1a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+              <!-- Tiny whiskers -->
+              <path d="M12 49 L22 51 M12 56 L22 55 M78 51 L88 49 M78 55 L88 56" stroke="#5b2c1a" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <span class="marco-name">Marco</span>
+          </div>
         </div>
       </div>
 
@@ -514,10 +626,15 @@
           const allRows = parseCSV(txt);
           const dataRows = allRows.slice(1);
           if (dataRows.length > 0) {
+            const sheetDate = (dataRows[0][8] || "").trim();
             renderTable(dataRows);
-            const now = new Date();
-            updatedAt.innerHTML = "更新日期<br>" + now.toLocaleDateString("zh-HK");
-            statusHint.textContent = "已同步 Google Sheets（" + now.toLocaleTimeString("zh-HK") + "）";
+            if (sheetDate) {
+              updatedAt.innerHTML = "更新日期<br>" + sheetDate;
+              statusHint.textContent = "已同步 Google Sheets（表格日期：" + sheetDate + "）";
+            } else {
+              updatedAt.innerHTML = "更新日期<br>請填 I2 格";
+              statusHint.textContent = "已同步！如需顯示指定日期，請喺 Google Sheets I2 格輸入日期。";
+            }
           } else {
             throw new Error("Empty CSV");
           }
