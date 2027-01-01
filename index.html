@@ -15,14 +15,14 @@
       -webkit-text-size-adjust: 100%;
     }
     body {
-      padding: 8px;
+      padding: 4px;
     }
     .page-wrap {
       max-width: 1000px;
       margin: 0 auto;
       background: #ffffff;
-      border-radius: 14px;
-      padding: 12px 8px 16px;
+      border-radius: 12px;
+      padding: 10px 4px 14px;
       box-shadow: 0 6px 24px rgba(109, 40, 217, 0.08);
       position: relative;
       overflow: hidden;
@@ -49,12 +49,14 @@
       color: #4c1d95;
       letter-spacing: 0.2px;
       margin-bottom: 4px;
+      padding: 0 4px;
     }
     .header-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      padding: 0 4px;
     }
     .brand-group {
       display: flex;
@@ -75,7 +77,7 @@
     }
     .title-block h1 {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       color: #111827;
       line-height: 1.2;
     }
@@ -92,29 +94,29 @@
       flex-shrink: 0;
     }
     .solid-cat {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
     }
     .date-pill {
       background: #6d28d9;
       color: #ffffff;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      padding: 6px 8px;
+      padding: 5px 7px;
       border-radius: 8px;
       white-space: nowrap;
       line-height: 1.2;
       text-align: center;
     }
     .rule-bar {
-      margin: 8px 0 6px;
+      margin: 8px 4px 6px;
       background: #fef9c3;
       border: 1px solid #facc15;
       color: #713f12;
       padding: 6px 8px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       line-height: 1.3;
     }
@@ -125,10 +127,10 @@
       align-items: center;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      padding: 6px 8px;
+      padding: 5px 6px;
       border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 10px;
+      margin: 0 4px 8px;
+      font-size: 9.5px;
     }
     .legend-title {
       font-weight: 700;
@@ -137,33 +139,33 @@
     }
     .table-wrap {
       width: 100%;
-      overflow-x: hidden; /* No horizontal scrolling needed */
-      border-radius: 8px;
+      overflow-x: hidden;
+      border-radius: 6px;
       border: 1.2px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.8);
     }
     table {
       width: 100%;
-      table-layout: fixed; /* Fit strictly within screen width */
+      table-layout: fixed;
       border-collapse: collapse;
     }
     th, td {
       border: 1px solid #cbd5e1;
-      padding: 5px 2px;
+      padding: 4px 1px;
       text-align: center;
       vertical-align: middle;
       word-wrap: break-word;
       overflow-wrap: break-word;
     }
-    /* Column widths tailored for 440px mobile width (total 100%) */
-    col.col-floor { width: 10%; }
-    col.col-n     { width: 8%; }
-    col.col-c1-d  { width: 15%; }
-    col.col-c1-b  { width: 13%; }
-    col.col-c1-s  { width: 13%; }
-    col.col-c2-d  { width: 15%; }
-    col.col-c2-b  { width: 13%; }
-    col.col-c2-s  { width: 13%; }
+    /* Optimized column widths for iPhone 17 Pro Max: wider status columns so "Completed" stays on 1 line */
+    col.col-floor { width: 9%; }
+    col.col-n     { width: 7%; }
+    col.col-c1-d  { width: 14%; }
+    col.col-c1-b  { width: 14%; }
+    col.col-c1-s  { width: 14%; }
+    col.col-c2-d  { width: 14%; }
+    col.col-c2-b  { width: 14%; }
+    col.col-c2-s  { width: 14%; }
 
     thead tr:first-child th {
       background: #e0e7ff;
@@ -175,38 +177,47 @@
     thead tr:nth-child(2) th {
       background: #f1f5f9;
       color: #334155;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       padding: 4px 1px;
       line-height: 1.15;
     }
     .floor-cell {
       font-weight: 800;
-      font-size: 10.5px;
+      font-size: 9.5px;
       color: #1e3a8a;
-      background: rgba(239, 246, 255, 0.75);
+      background: rgba(239, 246, 255, 0.78);
+      white-space: nowrap;
     }
     .n-col {
       background: transparent !important;
       font-weight: 700;
-      font-size: 10px;
+      font-size: 9px;
       color: #374151;
+      white-space: nowrap;
     }
     .pill {
       display: inline-block;
-      width: 100%;
-      padding: 3px 2px;
-      border-radius: 6px;
+      width: 96%;
+      padding: 3px 1px;
+      border-radius: 5px;
       font-weight: 700;
-      font-size: 9.5px;
+      font-size: 8.5px;
+      letter-spacing: -0.2px;
       line-height: 1.2;
       text-align: center;
+      white-space: nowrap;
+    }
+    .pill.has-note {
+      white-space: normal;
+      padding: 3px 2px;
     }
     .legend .pill {
       width: auto;
       padding: 2px 6px;
       border-radius: 999px;
       font-size: 9.5px;
+      letter-spacing: 0;
     }
     .completed {
       background: #10b981;
@@ -231,14 +242,17 @@
     }
     .note-text {
       display: block;
-      font-size: 8px;
+      font-size: 7px;
       font-weight: 600;
+      letter-spacing: 0;
       line-height: 1.15;
-      margin-top: 1px;
-      opacity: 0.95;
+      margin-top: 2px;
+      opacity: 0.96;
+      white-space: normal;
     }
     .toolbar {
       margin-top: 10px;
+      padding: 0 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -264,22 +278,23 @@
       body { padding: 16px; }
       .page-wrap { padding: 20px 20px 24px; border-radius: 16px; }
       .watermark-cat { width: 520px; }
-      .internal-tag { font-size: 13px; }
+      .internal-tag { font-size: 13px; padding: 0; }
+      .header-row { padding: 0; }
       .t2-badge { font-size: 28px; padding: 10px 18px; }
       .title-block h1 { font-size: 24px; }
       .title-block p { font-size: 13px; }
       .solid-cat { width: 68px; height: 68px; }
       .date-pill { font-size: 14px; padding: 10px 16px; }
-      .rule-bar { font-size: 14px; padding: 10px 14px; }
-      .legend { font-size: 12px; gap: 8px; }
+      .rule-bar { font-size: 14px; padding: 10px 14px; margin: 14px 0 12px; }
+      .legend { font-size: 12px; gap: 8px; margin: 0 0 14px; padding: 10px 12px; }
       thead tr:first-child th { font-size: 14px; padding: 10px 6px; }
       thead tr:nth-child(2) th { font-size: 12px; padding: 6px 4px; }
       th, td { padding: 8px 6px; }
       .floor-cell { font-size: 13px; }
       .n-col { font-size: 13px; }
-      .pill { font-size: 12px; padding: 4px 8px; border-radius: 999px; width: auto; min-width: 68px; }
+      .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; width: auto; min-width: 76px; letter-spacing: 0; }
       .note-text { font-size: 10px; }
-      .toolbar { font-size: 12px; }
+      .toolbar { font-size: 12px; padding: 0; }
       .btn { font-size: 12px; padding: 8px 14px; }
     }
 
@@ -456,14 +471,13 @@
       const t = (val || "").trim();
       const low = t.toLowerCase();
       if (low.startsWith("completed")) {
-        // Split note in brackets onto second smaller line for clean mobile fit
         const match = t.match(/^(Completed)\s*\((.+)\)$/i);
         if (match) {
-          return '<span class="pill completed">Completed<span class="note-text">(' + match[2] + ')</span></span>';
+          return '<span class="pill completed has-note">Completed<span class="note-text">(' + match[2] + ')</span></span>';
         }
         return '<span class="pill completed">Completed</span>';
       }
-      if (low === "in progress") return '<span class="pill progress">In<br>Progress</span>';
+      if (low === "in progress") return '<span class="pill progress has-note">In<br>Progress</span>';
       if (low === "pending") return '<span class="pill pending">Pending</span>';
       if (low === "n/a") return '<span class="pill na">N/A</span>';
       if (t.includes("未執") || low.includes("defect")) return '<span class="pill defect">✕ 未執</span>';
