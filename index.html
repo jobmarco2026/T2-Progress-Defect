@@ -160,22 +160,22 @@
     .badge {
       display: inline-block;
       border-radius: 6px;
-      padding: 3px 2px;
-      width: 92%;
-      font-size: 8.5px;
+      padding: 4px 1px;
+      width: 94%;
+      font-size: 8.8px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .b-pending  { background: #fce7f3; color: #be185d; }
-    .b-progress { background: #dbeafe; color: #1d4ed8; }
-    .b-done     { background: #dcfce7; color: #15803d; }
-    .b-defect   { background: #fee2e2; color: #b91c1c; }
-    .b-na       { background: #f1f5f9; color: #64748b; }
-    .form-yes   { color: #16a34a; font-size: 14px; font-weight: 900; }
-    .form-no    { color: #dc2626; font-size: 14px; font-weight: 900; }
-    .form-na    { color: #94a3b8; font-size: 11px; font-weight: 700; }
+    .b-pending  { background: #f59e0b; color: #ffffff; box-shadow: 0 1px 2px rgba(245,158,11,0.35); }
+    .b-progress { background: #2563eb; color: #ffffff; box-shadow: 0 1px 2px rgba(37,99,235,0.35); }
+    .b-done     { background: #16a34a; color: #ffffff; box-shadow: 0 1px 2px rgba(22,163,74,0.35); }
+    .b-defect   { background: #dc2626; color: #ffffff; box-shadow: 0 1px 2px rgba(220,38,38,0.35); }
+    .b-na       { background: #cbd5e1; color: #334155; }
+    .form-yes   { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #16a34a; color: #ffffff; font-size: 13px; font-weight: 900; line-height: 1; }
+    .form-no    { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #dc2626; color: #ffffff; font-size: 13px; font-weight: 900; line-height: 1; }
+    .form-na    { color: #64748b; font-size: 11px; font-weight: 800; }
     .foot {
       text-align: center;
       font-size: 10px;
@@ -200,12 +200,12 @@
     </div>
 
     <div class="legend">
-      <span><span class="dot" style="background:#be185d;"></span>Pending</span>
-      <span><span class="dot" style="background:#1d4ed8;"></span>IP 施工中</span>
-      <span><span class="dot" style="background:#15803d;"></span>Completed</span>
-      <span><span class="dot" style="background:#b91c1c;"></span>未執</span>
-      <span><b style="color:#16a34a;">✓</b> Yes</span>
-      <span><b style="color:#dc2626;">✗</b> No</span>
+      <span><span class="dot" style="background:#f59e0b;"></span>Pending</span>
+      <span><span class="dot" style="background:#2563eb;"></span>IP 施工中</span>
+      <span><span class="dot" style="background:#16a34a;"></span>Done 完成</span>
+      <span><span class="dot" style="background:#dc2626;"></span>未執</span>
+      <span><b style="color:#16a34a;">● ✓</b> Yes</span>
+      <span><b style="color:#dc2626;">● ✗</b> No</span>
     </div>
 
     <div class="table-card">
