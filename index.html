@@ -205,7 +205,7 @@
       <span><span class="dot" style="background:#16a34a;"></span>Done 完成</span>
       <span><span class="dot" style="background:#dc2626;"></span>未執</span>
       <span><b style="color:#16a34a;">● ✓</b> Yes</span>
-      <span><b style="color:#dc2626;">● ✗</b> Pending</span>
+      <span><b style="color:#475569;">Pnd</b> 00待交</span>
     </div>
 
     <div class="table-card">
@@ -250,15 +250,15 @@
     // Default fallback rows (10 cols: Floor, N, C1_Def, C1_00, C1_Blk, C1_Dor, C2_Def, C2_00, C2_Blk, C2_Dor)
     const DEFAULT_ROWS = [
       ["22/F", "N",    "N/A",         "N/A", "N/A",         "N/A",       "N/A",         "N/A", "N/A",         "N/A"],
-      ["21/F", "N-1",  "Pending",     "No",  "Pending",     "Pending",   "Pending",     "No",  "Pending",     "Pending"],
-      ["20/F", "N-2",  "Pending",     "No",  "Pending",     "Pending",   "Pending",     "No",  "Pending",     "Pending"],
-      ["19/F", "N-3",  "Pending",     "No",  "Pending",     "Pending",   "Pending",     "No",  "Pending",     "Pending"],
-      ["18/F", "N-4",  "Pending",     "No",  "Pending",     "Pending",   "Pending",     "No",  "Pending",     "Pending"],
-      ["17/F", "N-5",  "Pending",     "No",  "Pending",     "Pending",   "Pending",     "No",  "Pending",     "Pending"],
-      ["16/F", "N-6",  "Pending",     "No",  "Pending",     "Pending",   "Pending",     "No",  "Pending",     "Pending"],
-      ["15/F", "N-7",  "Pending",     "No",  "Pending",     "Pending",   "Pending",     "No",  "Pending",     "Pending"],
-      ["14/F", "N-8",  "Pending",     "No",  "Pending",     "Pending",   "Pending",     "No",  "Pending",     "Pending"],
-      ["13/F", "N-9",  "Pending",     "No",  "In Progress", "Completed", "Pending",     "No",  "In Progress", "Completed"],
+      ["21/F", "N-1",  "Pending",     "Pending", "Pending",     "Pending",   "Pending",     "Pending", "Pending",     "Pending"],
+      ["20/F", "N-2",  "Pending",     "Pending", "Pending",     "Pending",   "Pending",     "Pending", "Pending",     "Pending"],
+      ["19/F", "N-3",  "Pending",     "Pending", "Pending",     "Pending",   "Pending",     "Pending", "Pending",     "Pending"],
+      ["18/F", "N-4",  "Pending",     "Pending", "Pending",     "Pending",   "Pending",     "Pending", "Pending",     "Pending"],
+      ["17/F", "N-5",  "Pending",     "Pending", "Pending",     "Pending",   "Pending",     "Pending", "Pending",     "Pending"],
+      ["16/F", "N-6",  "Pending",     "Pending", "Pending",     "Pending",   "Pending",     "Pending", "Pending",     "Pending"],
+      ["15/F", "N-7",  "Pending",     "Pending", "Pending",     "Pending",   "Pending",     "Pending", "Pending",     "Pending"],
+      ["14/F", "N-8",  "Pending",     "Pending", "Pending",     "Pending",   "Pending",     "Pending", "Pending",     "Pending"],
+      ["13/F", "N-9",  "Pending",     "Pending", "In Progress", "Completed", "Pending",     "Pending", "In Progress", "Completed"],
       ["12/F", "N-10", "Completed",   "Yes", "In Progress", "Completed", "Completed",   "Yes", "In Progress", "Completed"],
       ["11/F", "-",    "Defect 未執", "Pending", "In Progress", "Completed", "Defect 未執", "Pending", "In Progress", "Completed"],
       ["10/F", "-",    "Completed",   "Yes", "Completed",   "Completed", "Completed",   "Yes", "Completed",   "Completed"],
@@ -283,10 +283,12 @@
     }
 
     function formCell(val) {
-      const t = (val || "").trim().toLowerCase();
-      if (t === "yes" || t === "y" || t === "✓") return '<td><span class="form-yes">✓</span></td>';
-      if (t === "pending" || t === "pnd" || t === "no" || t === "n" || t === "✗") return '<td><span class="form-no">✗</span></td>';
-      return '<td><span class="form-na">-</span></td>';
+      const raw = (val || "").trim();
+      const t = raw.toLowerCase();
+      if (t === "yes" || t === "y" || t === "✓") return '<td title="Yes"><span class="form-yes">✓</span></td>';
+      if (t === "pending" || t === "pnd") return '<td title="Pending"><span class="badge b-pending">Pnd</span></td>';
+      if (t === "no" || t === "n" || t === "✗") return '<td title="Pending"><span class="badge b-pending">Pnd</span></td>';
+      return '<td title="' + raw.replace(/"/g, '&quot;') + '"><span class="form-na">-</span></td>';
     }
 
     function render(rows, uDate, uTime) {
