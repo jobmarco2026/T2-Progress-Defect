@@ -205,7 +205,7 @@
       <span><span class="dot" style="background:#16a34a;"></span>Done 完成</span>
       <span><span class="dot" style="background:#dc2626;"></span>未執</span>
       <span><b style="color:#16a34a;">● ✓</b> Yes</span>
-      <span><b style="color:#dc2626;">● ✗</b> No</span>
+      <span><b style="color:#dc2626;">● ✗</b> Pending</span>
     </div>
 
     <div class="table-card">
@@ -260,13 +260,13 @@
       ["14/F", "N-8",  "Pending",     "No",  "Pending",     "Pending",   "Pending",     "No",  "Pending",     "Pending"],
       ["13/F", "N-9",  "Pending",     "No",  "In Progress", "Completed", "Pending",     "No",  "In Progress", "Completed"],
       ["12/F", "N-10", "Completed",   "Yes", "In Progress", "Completed", "Completed",   "Yes", "In Progress", "Completed"],
-      ["11/F", "-",    "Defect 未執", "No",  "In Progress", "Completed", "Defect 未執", "No",  "In Progress", "Completed"],
+      ["11/F", "-",    "Defect 未執", "Pending", "In Progress", "Completed", "Defect 未執", "Pending", "In Progress", "Completed"],
       ["10/F", "-",    "Completed",   "Yes", "Completed",   "Completed", "Completed",   "Yes", "Completed",   "Completed"],
       ["9/F",  "-",    "Completed",   "Yes", "Completed",   "Completed", "Completed",   "Yes", "Completed",   "Completed"],
       ["8/F",  "-",    "Completed",   "Yes", "Completed",   "Completed", "Completed",   "Yes", "Completed",   "Completed"],
-      ["7/F",  "-",    "Defect 未執", "No",  "Completed",   "Completed", "Defect 未執", "No",  "Completed",   "Completed"],
+      ["7/F",  "-",    "Defect 未執", "Pending", "Completed",   "Completed", "Defect 未執", "Pending", "Completed",   "Completed"],
       ["6/F",  "-",    "Completed",   "Yes", "Completed",   "Completed", "Completed",   "Yes", "Completed",   "Completed"],
-      ["5/F",  "-",    "Defect 未執", "No",  "Completed",   "Completed", "Defect 未執", "No",  "Completed",   "Completed"],
+      ["5/F",  "-",    "Defect 未執", "Pending", "Completed",   "Completed", "Defect 未執", "Pending", "Completed",   "Completed"],
       ["4/F",  "-",    "Completed",   "Yes", "Pending",     "Pending",   "Completed",   "Yes", "Pending",     "Pending"]
     ];
 
@@ -285,7 +285,7 @@
     function formCell(val) {
       const t = (val || "").trim().toLowerCase();
       if (t === "yes" || t === "y" || t === "✓") return '<td><span class="form-yes">✓</span></td>';
-      if (t === "no"  || t === "n" || t === "✗") return '<td><span class="form-no">✗</span></td>';
+      if (t === "pending" || t === "pnd" || t === "no" || t === "n" || t === "✗") return '<td><span class="form-no">✗</span></td>';
       return '<td><span class="form-na">-</span></td>';
     }
 
